@@ -1,0 +1,63 @@
+import pandas as pd
+import numpy as np
+import sqlite3
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from sklearn.linear_model import LinearRegression
+
+
+
+
+
+
+np.random.seed(42)
+
+n = 100
+
+datos = pd.DataFrame({
+    "ID": range(1, n + 1),
+    "Edad": np.random.randint(18, 26, n),
+    "Horas_estudio": np.random.randint(1, 9, n),
+    "Asistencia": np.random.randint(60, 101, n),
+    "Nota": np.random.randint(8, 21, n)
+})
+
+print(datos.head())
+
+
+
+
+
+
+
+conexion = sqlite3.connect("investigacion.db")
+
+datos.to_sql(
+    "estudiantes",
+    conexion,
+    if_exists="replace",
+    index=False
+)
+
+print("Base de datos creada correctamente")
+
+
+
+
+
+
+
+
+
+
+consulta = """
+SELECT *
+FROM estudiantes
+WHERE Nota >= 11
+ORDER BY Nota DESC
+"""
+
+aprobados = pd.read_sql_query(consulta, conexion)
+
+print(aprobados)

@@ -1,0 +1,60 @@
+print("Valores nulos:")
+print(datos.isnull().sum())
+
+datos = datos.drop_duplicates()
+
+print("Datos limpios:")
+print(datos.head())
+
+
+
+
+
+
+
+
+print("ESTADÍSTICA DESCRIPTIVA")
+
+print(datos[["Edad", "Horas_estudio",
+             "Asistencia", "Nota"]].describe())
+
+print("Promedio de notas:", datos["Nota"].mean())
+
+print("Nota máxima:", datos["Nota"].max())
+
+print("Nota mínima:", datos["Nota"].min())
+
+print("Desviación estándar:", datos["Nota"].std())
+
+
+
+
+
+
+
+datos["Rendimiento"] = np.where(
+    datos["Nota"] >= 11,
+    "Aprobado",
+    "Desaprobado"
+)
+
+print(datos["Rendimiento"].value_counts())
+
+
+
+
+
+
+
+
+
+
+plt.figure(figsize=(8, 5))
+
+plt.hist(datos["Nota"], bins=10, edgecolor="black")
+
+plt.title("Distribución de notas")
+plt.xlabel("Calificaciones")
+plt.ylabel("Cantidad de estudiantes")
+
+plt.show()
